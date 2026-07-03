@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal da Gestora · Nixon Realty</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <style>
+    /* Ajustes específicos do Portal da Gestora */
+    [data-view-panel] { display: none; }
+    [data-view-panel].is-visible { display: block; animation: viewIn .4s var(--ease-out) both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } }
+    .g-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; }
+    .g-form-grid .p-field--wide { grid-column: 1 / -1; }
+    .g-form-grid .p-select, .g-form-grid .p-input { min-width: 0; width: 100%; }
+    .g-form-grid .p-select { padding: 9px 13px; font-size: 14px; }
+    .form-foot { display: flex; gap: 10px; align-items: end; }
+    .empty-note { text-align: center; color: var(--ink-faint); font-size: 14px; padding: 38px 20px; margin: 0; }
+    .kb-body .empty-note { padding: 22px 8px; }
+    .status-cell { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dest-check { width: 16px; height: 16px; accent-color: var(--bronze); cursor: pointer; }
+    .g-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .g-team-grid .p-panel { margin-bottom: 0; transition: transform .3s var(--ease-out), box-shadow .3s; }
+    .g-team-grid .p-panel:hover { transform: translateY(-3px); box-shadow: var(--shadow-1); }
+    .broker-card .bc-top { display: flex; align-items: center; gap: 14px; }
+    .broker-card img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-dark); flex: none; }
+    .broker-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.15; }
+    .broker-card .bc-cargo, .broker-card .bc-lic { display: block; margin-top: 2px; }
+    .broker-card .bc-cargo { font-size: 12.5px; color: var(--ink-soft); }
+    .broker-card .bc-lic { font-size: 11px; color: var(--ink-faint); }
+    .broker-card .bc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .broker-card .bc-counts { font-size: 13px; color: var(--ink-soft); margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .broker-card .p-btn { margin-top: 14px; width: 100%; justify-content: center; }
+    @media (max-width: 1180px) { .g-team-grid, .g-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .g-team-grid, .g-form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="portal">
+
+  <div class="portal-shell">
+
+    <!-- ================= Sidebar ================= -->
+    <aside class="p-side">
+      <div class="brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">Nixon<small>Portal da Gestora</small></span>
+      </div>
+
+      <nav class="p-nav" aria-label="Menu do portal">
+        <a href="#" data-view="dashboard" class="is-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="4"/><rect x="13" y="11" width="7" height="9"/><rect x="4" y="14" width="7" height="6"/></svg>
+          Visão geral
+        </a>
+        <a href="#" data-view="leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v5.5L10 20v-8L4 5Z"/></svg>
+          Leads
+        </a>
+        <a href="#" data-view="imoveis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg>
+          Imóveis
+        </a>
+        <a href="#" data-view="visitas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14"/><path d="M4 11h16M8 3v5m8-5v5"/></svg>
+          Visitas
+        </a>
+        <a href="#" data-view="time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 15.4c2.2.3 3.9 1.8 4.3 4.6"/></svg>
+          Time
+        </a>
+
+        <div class="sep">Ações</div>
+
+        <a href="index.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v6H4V6h6"/></svg>
+          Ver o site
+        </a>
+        <button type="button" id="btnReset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+          Restaurar dados de exemplo
+        </button>
+        <button type="button" id="btnSair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="m15 8 4 4-4 4"/><path d="M9 12h10"/></svg>
+          Sair
+        </button>
+      </nav>
+
+      <div class="p-user">
+        <img id="uFoto" src="" alt="Vanessa Nixon">
+        <div>
+          <b>Vanessa Nixon</b>
+          <small>Broker · Gestora</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= Conteúdo ================= -->
+    <main class="p-main">
+
+      <!-- ========== Visão geral ========== -->
+      <section data-view-panel="dashboard" class="is-visible">
+        <div class="p-topbar">
+          <div>
+            <h1>Visão geral</h1>
+            <p class="sub" id="todayLine"></p>
+          </div>
+          <div class="actions">
+            <button type="button" class="p-btn p-btn--dark" id="goNovoImovel">+ Novo imóvel</button>
+            <button type="button" class="p-btn" id="goNovoLead">+ Novo lead</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="p-grid-2">
+          <div class="p-panel">
+            <div class="p-panel-head">
+              <h2>Vendas fechadas por mês</h2>
+              <span class="hint">Últimos 6 meses · volume em dólares</span>
+            </div>
+            <div class="p-panel-body">
+              <div class="bars" id="barsVendas"></div>
+            </div>
+          </div>
+
+          <div class="p-panel">
+            <div class="p-panel-head">
+              <h2>Próximas visitas</h2>
+              <span class="hint">As 5 mais próximas</span>
+            </div>
+            <div class="p-panel-body flush">
+              <div class="agenda" id="agendaDash"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-panel">
+          <div class="p-panel-head">
+            <h2>Leads recentes</h2>
+            <span class="hint">Mude a etapa direto na tabela</span>
+          </div>
+          <div class="p-panel-body flush table-scroll">
+            <table class="p-table" id="tblLeadsRecentes">
+              <thead>
+                <tr>
+                  <th>Lead</th>
+                  <th>Interesse</th>
+                  <th>Corretor</th>
+                  <th>Origem</th>
+                  <th>Etapa</th>
+                  <th>Mover para</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLeadsRecentes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Leads ========== -->
+      <section data-view-panel="leads">
+        <div class="p-topbar">
+          <div>
+            <h1>Leads</h1>
+            <p class="sub">Mova cada lead da primeira conversa ao fechamento — use as setas do card.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="p-btn p-btn--dark" id="btnToggleLeadForm">+ Novo lead</button>
+          </div>
+        </div>
+
+        <div class="p-panel" id="leadFormPanel" hidden>
+          <div class="p-panel-head">
+            <h2>Novo lead</h2>
+            <span class="hint">Entra no funil na etapa "Novo"</span>
+          </div>
+          <div class="p-panel-body">
+            <form id="formLead" class="g-form-grid">
+              <div class="p-field">
+                <label for="lf-nome">Nome</label>
+                <input class="p-input" id="lf-nome" placeholder="Nome completo" required>
+              </div>
+              <div class="p-field">
+                <label for="lf-telefone">Telefone</label>
+                <input class="p-input" id="lf-telefone" placeholder="(508) 000-0000">
+              </div>
+              <div class="p-field">
+                <label for="lf-email">E-mail</label>
+                <input class="p-input" id="lf-email" type="email" placeholder="nome@email.com">
+              </div>
+              <div class="p-field">
+                <label for="lf-origem">Origem</label>
+                <select class="p-select" id="lf-origem"></select>
+              </div>
+              <div class="p-field">
+                <label for="lf-interesse">Interesse</label>
+                <select class="p-select" id="lf-interesse"></select>
+              </div>
+              <div class="p-field">
+                <label for="lf-corretor">Corretor</label>
+                <select class="p-select" id="lf-corretor"></select>
+              </div>
+              <div class="p-field p-field--wide">
+                <label for="lf-nota">Nota</label>
+                <input class="p-input" id="lf-nota" placeholder="Contexto rápido: idioma, prazo, financiamento…">
+              </div>
+              <div class="form-foot p-field--wide">
+                <button type="submit" class="p-btn p-btn--dark">Adicionar lead</button>
+                <button type="button" class="p-btn p-btn--ghost" data-close="leadFormPanel">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <!-- ========== Imóveis ========== -->
+      <section data-view-panel="imoveis">
+        <div class="p-topbar">
+          <div>
+            <h1>Imóveis</h1>
+            <p class="sub">Carteira completa — status e destaques refletem no site.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="p-btn p-btn--dark" id="btnToggleImovelForm">+ Novo imóvel</button>
+          </div>
+        </div>
+
+        <div class="p-panel" id="imovelFormPanel" hidden>
+          <div class="p-panel-head">
+            <h2>Novo imóvel</h2>
+            <span class="hint">Entra como "Disponível" com a próxima referência NX</span>
+          </div>
+          <div class="p-panel-body">
+            <form id="formImovel" class="g-form-grid">
+              <div class="p-field p-field--wide">
+                <label for="if-titulo">Título</label>
+                <input class="p-input" id="if-titulo" placeholder="Ex.: Colonial com quintal amplo em Framingham" required>
+              </div>
+              <div class="p-field">
+                <label for="if-cidade">Cidade</label>
+                <input class="p-input" id="if-cidade" placeholder="Framingham" required>
+              </div>
+              <div class="p-field">
+                <label for="if-bairro">Bairro</label>
+                <input class="p-input" id="if-bairro" placeholder="Saxonville">
+              </div>
+              <div class="p-field">
+                <label for="if-preco">Preço (US$)</label>
+                <input class="p-input" id="if-preco" type="number" min="0" step="1000" placeholder="650000" required>
+              </div>
+              <div class="p-field">
+                <label for="if-tipo">Tipo</label>
+                <select class="p-select" id="if-tipo">
+                  <option value="casa">Casa</option>
+                  <option value="condo">Condo</option>
+                  <option value="apartamento">Apartamento</option>
+                  <option value="multifamily">Multifamily</option>
+                </select>
+              </div>
+              <div class="p-field">
+                <label for="if-finalidade">Finalidade</label>
+                <select class="p-select" id="if-finalidade">
+                  <option value="venda">Venda</option>
+                  <option value="aluguel">Aluguel</option>
+                </select>
+              </div>
+              <div class="p-field">
+                <label for="if-corretor">Corretor</label>
+                <select class="p-select" id="if-corretor"></select>
+              </div>
+              <div class="p-field">
+                <label for="if-quartos">Quartos</label>
+                <input class="p-input" id="if-quartos" type="number" min="0" placeholder="3">
+              </div>
+              <div class="p-field">
+                <label for="if-banheiros">Banheiros</label>
+                <input class="p-input" id="if-banheiros" type="number" min="0" placeholder="2">
+              </div>
+              <div class="p-field">
+                <label for="if-vagas">Vagas</label>
+                <input class="p-input" id="if-vagas" type="number" min="0" placeholder="2">
+              </div>
+              <div class="p-field">
+                <label for="if-area">Área (sq ft)</label>
+                <input class="p-input" id="if-area" type="number" min="0" placeholder="1800">
+              </div>
+              <div class="form-foot p-field--wide">
+                <button type="submit" class="p-btn p-btn--dark">Adicionar imóvel</button>
+                <button type="button" class="p-btn p-btn--ghost" data-close="imovelFormPanel">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="p-panel">
+          <div class="p-panel-head">
+            <h2>Carteira de imóveis</h2>
+            <span class="hint" id="hintImoveis"></span>
+          </div>
+          <div class="p-panel-body flush table-scroll">
+            <table class="p-table" id="tblImoveis">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Imóvel</th>
+                  <th>Cidade</th>
+                  <th>Preço</th>
+                  <th>Corretor</th>
+                  <th>Destaque</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyImoveis"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Visitas ========== -->
+      <section data-view-panel="visitas">
+        <div class="p-topbar">
+          <div>
+            <h1>Visitas</h1>
+            <p class="sub">Agenda de todo o time, da mais próxima à mais distante.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="p-btn p-btn--dark" id="btnToggleVisitaForm">+ Nova visita</button>
+          </div>
+        </div>
+
+        <div class="p-panel" id="visitaFormPanel" hidden>
+          <div class="p-panel-head">
+            <h2>Nova visita</h2>
+            <span class="hint">Entra na agenda como "Pendente"</span>
+          </div>
+          <div class="p-panel-body">
+            <form id="formVisita" class="g-form-grid">
+              <div class="p-field">
+                <label for="vf-lead">Lead</label>
+                <input class="p-input" id="vf-lead" placeholder="Nome de quem vai visitar" required>
+              </div>
+              <div class="p-field">
+                <label for="vf-imovel">Imóvel</label>
+                <select class="p-select" id="vf-imovel"></select>
+              </div>
+              <div class="p-field">
+                <label for="vf-corretor">Corretor</label>
+                <select class="p-select" id="vf-corretor"></select>
+              </div>
+              <div class="p-field">
+                <label for="vf-data">Data</label>
+                <input class="p-input" id="vf-data" type="date" required>
+              </div>
+              <div class="p-field">
+                <label for="vf-hora">Hora</label>
+                <input class="p-input" id="vf-hora" type="time" value="10:00">
+              </div>
+              <div class="form-foot p-field--wide">
+                <button type="submit" class="p-btn p-btn--dark">Marcar visita</button>
+                <button type="button" class="p-btn p-btn--ghost" data-close="visitaFormPanel">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="p-panel">
+          <div class="p-panel-head">
+            <h2>Agenda completa</h2>
+            <span class="hint">Atualize o status de cada visita</span>
+          </div>
+          <div class="p-panel-body flush">
+            <div class="agenda" id="agendaVisitas"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Time ========== -->
+      <section data-view-panel="time">
+        <div class="p-topbar">
+          <div>
+            <h1>Time Nixon</h1>
+            <p class="sub">Seis corretores licenciados em Massachusetts, três idiomas.</p>
+          </div>
+        </div>
+
+        <div class="g-team-grid" id="timeGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/portal-core.js"></script>
+  <script src="js/gestor.js"></script>
+</body>
+</html>

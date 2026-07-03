@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Corretor · Nixon Realty</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <style>
+    .view { display: none; }
+    .view.is-active { display: block; animation: viewIn .35s var(--ease-out) both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } }
+    .hot-list { display: grid; gap: 10px; }
+    .kb-actions a {
+      border: 1px solid var(--line-dark); background: var(--paper); color: var(--ink);
+      font-size: 11px; font-weight: 600; padding: 4px 9px; transition: all .2s;
+    }
+    .kb-actions a:hover { border-color: var(--pine); background: var(--pine); color: var(--paper); }
+    .kb-actions .p-select { margin-left: auto; padding: 4px 8px; font-size: 12px; }
+    .tag--pendente { color: var(--bronze-dk); border-color: #D9C49A; background: #F7F0E2; }
+    .tag--confirmada { color: #1B7F44; border-color: #AEDCC0; background: #E8F7EE; }
+    .tag--realizada { color: var(--ink-soft); border-color: var(--line-dark); background: var(--paper-2); }
+    .tag--cancelada { color: var(--danger); border-color: #DEB3A8; background: #F9ECE8; }
+    #view-imoveis .prop-card { cursor: default; }
+    #view-imoveis .prop-card:hover { transform: none; box-shadow: var(--shadow-1); }
+    .mi-controls {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 20px; border-top: 1px solid var(--line);
+      background: var(--paper); font-size: 13px;
+    }
+    .mi-controls .p-select { flex: 1; min-width: 0; }
+    .mi-check {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-weight: 600; color: var(--ink-soft); cursor: pointer; white-space: nowrap;
+    }
+    .mi-check input { accent-color: var(--bronze-dk); width: 15px; height: 15px; cursor: pointer; }
+    .nv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .nv-grid .p-select, .nv-grid .p-input { min-width: 0; width: 100%; }
+    .form-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .agenda .p-select { padding: 6px 10px; font-size: 12.5px; }
+    .empty { padding: 34px 22px; text-align: center; color: var(--ink-soft); font-size: 14.5px; }
+    .empty small { display: block; margin-top: 6px; color: var(--ink-faint); font-size: 12.5px; }
+    .kb-empty { font-size: 12px; color: var(--ink-faint); text-align: center; padding: 16px 6px; }
+    @media (max-width: 900px) { .nv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .nv-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="portal">
+
+  <div class="portal-shell">
+
+    <!-- ======= Sidebar ======= -->
+    <aside class="p-side">
+      <div class="brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">Nixon<small>Portal do Corretor</small></span>
+      </div>
+
+      <nav class="p-nav" aria-label="Portal">
+        <a href="#" data-view="dia" class="is-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1"/></svg>
+          Meu dia
+        </a>
+        <a href="#" data-view="imoveis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>
+          Meus imóveis
+        </a>
+        <a href="#" data-view="leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.4"/><path d="M2.6 19c.8-3 3.3-4.6 6.4-4.6s5.6 1.6 6.4 4.6M15.8 4.9a3.4 3.4 0 0 1 0 6.2M17.6 14.9c2.2.6 3.5 1.9 3.9 4.1"/></svg>
+          Meus leads
+        </a>
+        <a href="#" data-view="agenda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="15"/><path d="M4 11h16M8 3v5m8-5v5"/></svg>
+          Minha agenda
+        </a>
+
+        <span class="sep">Ações</span>
+        <a href="index.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M20 4 11 13M9 6H5v13h13v-4"/></svg>
+          Ver o site
+        </a>
+        <button type="button" id="navSair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 17l5-5-5-5M21 12H9M12 19H5V5h7"/></svg>
+          Sair
+        </button>
+      </nav>
+
+      <div class="p-user">
+        <img id="uFoto" src="" alt="">
+        <div><b id="uNome"></b><small id="uCargo"></small></div>
+      </div>
+    </aside>
+
+    <!-- ======= Main ======= -->
+    <main class="p-main">
+
+      <!-- ---- Meu dia ---- -->
+      <section class="view is-active" id="view-dia">
+        <div class="p-topbar">
+          <div>
+            <h1 id="diaTitulo">Olá</h1>
+            <p class="sub">Aqui está o seu dia na Nixon Realty.</p>
+          </div>
+          <div class="actions">
+            <a class="p-btn p-btn--dark" id="btnWa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="p-grid-2">
+          <div class="p-panel">
+            <div class="p-panel-head">
+              <h2>Minha agenda da semana</h2>
+              <span class="hint" id="diaAgendaHint"></span>
+            </div>
+            <div class="p-panel-body flush">
+              <div class="agenda" id="diaAgenda"></div>
+            </div>
+          </div>
+
+          <div class="p-panel">
+            <div class="p-panel-head">
+              <h2>Leads quentes</h2>
+              <span class="hint">Visita marcada e proposta</span>
+            </div>
+            <div class="p-panel-body">
+              <div class="hot-list" id="hotLeads"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- Meus imóveis ---- -->
+      <section class="view" id="view-imoveis">
+        <div class="p-topbar">
+          <div>
+            <h1>Meus imóveis</h1>
+            <p class="sub" id="imoveisSub"></p>
+          </div>
+        </div>
+        <div id="imoveisWrap"></div>
+      </section>
+
+      <!-- ---- Meus leads ---- -->
+      <section class="view" id="view-leads">
+        <div class="p-topbar">
+          <div>
+            <h1>Meus leads</h1>
+            <p class="sub" id="leadsSub"></p>
+          </div>
+        </div>
+        <div class="kanban" id="meuKanban"></div>
+      </section>
+
+      <!-- ---- Minha agenda ---- -->
+      <section class="view" id="view-agenda">
+        <div class="p-topbar">
+          <div>
+            <h1>Minha agenda</h1>
+            <p class="sub" id="agendaSub"></p>
+          </div>
+          <div class="actions">
+            <button type="button" class="p-btn p-btn--dark" id="btnNovaVisita">+ Nova visita</button>
+          </div>
+        </div>
+
+        <div class="p-panel" id="formVisita" hidden>
+          <div class="p-panel-head">
+            <h2>Nova visita</h2>
+            <span class="hint">Preencha os dados e salve para agendar</span>
+          </div>
+          <div class="p-panel-body">
+            <div class="nv-grid">
+              <div class="p-field">
+                <label for="nvLead">Lead</label>
+                <input class="p-input" id="nvLead" type="text" placeholder="Nome do cliente" autocomplete="off">
+              </div>
+              <div class="p-field">
+                <label for="nvImovel">Imóvel</label>
+                <select class="p-select" id="nvImovel"></select>
+              </div>
+              <div class="p-field">
+                <label for="nvData">Data</label>
+                <input class="p-input" id="nvData" type="date">
+              </div>
+              <div class="p-field">
+                <label for="nvHora">Hora</label>
+                <input class="p-input" id="nvHora" type="time">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="p-btn p-btn--dark" id="nvSalvar">Salvar visita</button>
+              <button type="button" class="p-btn p-btn--ghost" id="nvCancelar">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-panel">
+          <div class="p-panel-head">
+            <h2>Próximas visitas</h2>
+            <span class="hint">Atualize o status de cada visita</span>
+          </div>
+          <div class="p-panel-body flush">
+            <div class="agenda" id="agendaLista"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/portal-core.js"></script>
+  <script src="js/corretor.js"></script>
+</body>
+</html>

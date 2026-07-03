@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal · Nixon Realty</title>
+  <meta name="description" content="Área restrita da Nixon Realty — acesso ao painel da gestora e dos corretores.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <style>
+    /* Ajustes locais da página de login */
+    .login-visual .brand-mark { background: transparent; border-color: var(--bronze-lt); color: var(--paper); }
+    .login-visual .brand:hover .brand-mark { background: rgba(250,248,244,.14); color: var(--paper); }
+    .login-visual .brand-name { color: var(--paper); }
+    .login-visual .brand-name small { color: var(--bronze-lt); }
+    .lv-cite { margin-top: 16px; font-size: 13px; letter-spacing: .04em; color: rgba(250,248,244,.68); }
+    .login-continue { margin-top: 22px; font-size: 14px; }
+    .login-form[hidden] { display: none; }
+    .login-form .p-select { width: 100%; }
+    .role-card.is-on { border-color: var(--bronze); box-shadow: var(--shadow-1); }
+    .role-card.is-on .role-ic { background: var(--pine); border-color: var(--pine); color: var(--paper); }
+    .form-err { color: var(--danger); font-size: 12.5px; margin-top: 7px; }
+    .a-in { opacity: 0; animation: loginIn .65s var(--ease-out) forwards; animation-delay: var(--d, 0s); }
+    .login-form { animation: loginIn .45s var(--ease-out); }
+    @keyframes loginIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="portal">
+
+  <div class="login-wrap">
+
+    <!-- ======= Visual ======= -->
+    <aside class="login-visual">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Fachada de casa em Massachusetts">
+      <div class="lv-content">
+        <a class="brand" href="index.html" aria-label="Nixon Realty">
+          <span class="brand-mark">N</span>
+          <span class="brand-name">Nixon<small>Realty · MA</small></span>
+        </a>
+
+        <div>
+          <blockquote>A casa certa muda uma família. <em>Vender bem</em> muda a outra.</blockquote>
+          <p class="lv-cite">— Time Nixon Realty</p>
+        </div>
+
+        <p class="lv-foot">Boston &amp; Central Massachusetts · PT EN ES</p>
+      </div>
+    </aside>
+
+    <!-- ======= Painel de acesso ======= -->
+    <main class="login-panel">
+      <div class="login-card">
+        <p class="eyebrow a-in">Área restrita</p>
+        <h1 class="a-in" style="--d:.06s">Portal Nixon Realty</h1>
+        <p class="a-in" style="--d:.12s">Escolha como você quer entrar. Ambiente de demonstração com dados de exemplo.</p>
+
+        <p class="login-continue a-in" id="continueRow" style="--d:.16s" hidden>
+          <a class="link-line" id="continueLink" href="gestor.html"></a>
+        </p>
+
+        <div class="role-cards">
+          <button class="role-card a-in" id="cardGestor" type="button" aria-pressed="false" style="--d:.2s">
+            <span class="role-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"/>
+                <path d="M6 21V11"/>
+                <path d="M11 21V5"/>
+                <path d="M16 21v-8"/>
+                <path d="M21 21V8"/>
+              </svg>
+            </span>
+            <span>
+              <b>Entrar como Gestora</b>
+              <small>Visão completa: imóveis, leads, visitas e time</small>
+            </span>
+          </button>
+
+          <button class="role-card a-in" id="cardCorretor" type="button" aria-pressed="false" style="--d:.28s">
+            <span class="role-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7.5" cy="15.5" r="4.5"/>
+                <path d="M10.8 12.2 21 2"/>
+                <path d="M17.5 5.5 21 9"/>
+                <path d="M14.5 8.5l2.5 2.5"/>
+              </svg>
+            </span>
+            <span>
+              <b>Entrar como Corretor(a)</b>
+              <small>Seus imóveis, seus leads e sua agenda</small>
+            </span>
+          </button>
+        </div>
+
+        <form class="login-form" id="loginForm" hidden novalidate>
+          <div class="p-field" id="fieldCorretor" hidden>
+            <label for="selCorretor">Corretor(a)</label>
+            <select class="p-select" id="selCorretor"></select>
+          </div>
+          <div class="p-field">
+            <label for="inpSenha">Senha</label>
+            <input class="p-input" type="password" id="inpSenha" placeholder="Sua senha" autocomplete="current-password">
+            <p class="form-err" id="formErr" hidden>Digite a senha para entrar.</p>
+          </div>
+          <button class="btn btn--solid" type="submit">Entrar no painel <span class="arr">→</span></button>
+        </form>
+
+        <p class="login-note a-in" style="--d:.36s">
+          Demonstração: qualquer senha entra. Os dados são de exemplo e ficam salvos apenas no seu navegador.
+        </p>
+
+        <p class="login-back a-in" style="--d:.42s">
+          <a class="link-line" href="index.html">← Voltar ao site</a>
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/portal-core.js"></script>
+  <script>
+    (function () {
+      const P = window.PortalCore;
+      const $ = (s, r) => (r || document).querySelector(s);
+
+      let role = null;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("is-on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-on"), 2200);
+      }
+
+      /* ---------- Sessão já aberta ---------- */
+      const sess = P.session();
+      if (sess && (sess.role === "gestor" || sess.role === "corretor")) {
+        const row = $("#continueRow");
+        const link = $("#continueLink");
+        if (sess.role === "gestor") {
+          link.href = "gestor.html";
+          link.innerHTML = 'Continuar como Gestora <span class="arr">→</span>';
+        } else {
+          const b = P.brokerById(sess.corretorId);
+          link.href = "corretor.html";
+          link.innerHTML = "Continuar como " + (b ? b.nome : "Corretor(a)") + ' <span class="arr">→</span>';
+        }
+        row.hidden = false;
+      }
+
+      /* ---------- Select de corretores ---------- */
+      const sel = $("#selCorretor");
+      P.db().corretores.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.nome + " — " + c.cargo;
+        sel.appendChild(opt);
+      });
+
+      /* ---------- Escolha do papel ---------- */
+      const cardGestor = $("#cardGestor");
+      const cardCorretor = $("#cardCorretor");
+      const form = $("#loginForm");
+      const fieldCorretor = $("#fieldCorretor");
+      const senha = $("#inpSenha");
+      const err = $("#formErr");
+
+      function pickRole(r) {
+        role = r;
+        cardGestor.classList.toggle("is-on", r === "gestor");
+        cardCorretor.classList.toggle("is-on", r === "corretor");
+        cardGestor.setAttribute("aria-pressed", String(r === "gestor"));
+        cardCorretor.setAttribute("aria-pressed", String(r === "corretor"));
+        fieldCorretor.hidden = r !== "corretor";
+        form.hidden = false;
+        err.hidden = true;
+        (r === "corretor" ? sel : senha).focus();
+      }
+
+      cardGestor.addEventListener("click", () => pickRole("gestor"));
+      cardCorretor.addEventListener("click", () => pickRole("corretor"));
+
+      /* ---------- Entrada ---------- */
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!role) return;
+        if (!senha.value.trim()) {
+          err.hidden = false;
+          senha.focus();
+          showToast("Digite a senha para continuar.");
+          return;
+        }
+        if (role === "gestor") {
+          P.login("gestor");
+          window.location.href = "gestor.html";
+        } else {
+          P.login("corretor", sel.value);
+          window.location.href = "corretor.html";
+        }
+      });
+
+      senha.addEventListener("input", () => { err.hidden = true; });
+    })();
+  </script>
+</body>
+</html>
